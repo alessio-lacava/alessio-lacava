@@ -11,7 +11,7 @@ I recently completed an Intensive Professional Master Program in **Cyber Securit
 
 ## 🔬 Home Labs & Personal Projects
 
-Self-directed projects to deepen my skills in Incident Response, Threat Hunting and Threat Intelligence.
+Self-directed projects to deepen my skills in Incident Response, Malware Analysis, Threat Hunting and Threat Intelligence.
 
 ### 🛡️ Detection Lab (Splunk, Sysmon & OpenSSH) [PDF](https://github.com/alessio-lacava/alessio-lacava/blob/main/Detection_Lab_Splunk_Sysmon.pdf)
 An isolated lab to observe Windows endpoint telemetry with **Sysmon** (Event ID 1 for processes, 3 for network connections, 13 for registry changes), forwarded to **Splunk Enterprise** via **Universal Forwarder** (port 9997). For each scenario I simulated the attack and wrote the detection rule:
@@ -19,6 +19,12 @@ An isolated lab to observe Windows endpoint telemetry with **Sysmon** (Event ID 
 1. **SSH Brute Force:** attack with **Hydra** from Kali Linux against a test user; field extraction from OpenSSH logs using `rex` and a scheduled alert with a cron schedule.
 2. **Suspicious PowerShell:** detection of anomalous command lines (`ExecutionPolicy Bypass`, `DownloadString`) via Sysmon Event ID 1.
 3. **Persistence via Registry Run Key:** monitoring of `CurrentVersion\Run` (Sysmon Event ID 13), mapped to **MITRE ATT&CK T1547.001**.
+
+### 🦠 Malware Analysis: WannaCry (Static & Dynamic) [PDF](LINK_AL_REPORT_PDF)
+Static and dynamic analysis of WannaCry (`WannaCrypt0r.exe` / `tasksche.exe`, 3.4 MB, Tria.ge score 10/10) conducted in isolated environments using Tria.ge (Windows 10 2004 x64) and a local FLARE VM lab with Process Monitor (ProcMon) and FakeNet-NG:
+1. Sample Identification & Execution Chain: analysis of the ransomware component (`tasksche.exe`, SHA256 `ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa`) and dropper (`mssecsvc.exe`), process tree (`attrib.exe`, `icacls.exe`, `taskdl.exe`, `cmd.exe` > `cscript.exe` running `m.vbs`, `@WanaDecryptor@.exe`, and Tor client `taskhsvc.exe`), dropped files in `%Temp%\TaskData\Tor\`, persistence (`mssecsvc2.0` service, `Run` key, `Startup` folder), `.WNCRY` encryption, Shadow Copy deletion, and MITRE ATT&CK mapping (`T1059.005`, `T1547.001`, `T1222`, `T1555.003`, `T1490`, `T1486`).
+2. Network & Kill-Switch Lab Test: traffic interception with FakeNet-NG (DNS/HTTP, decrypted Microsoft TLS via `SSLKEYLOGFILE`, Suricata Tor alert) and kill-switch verification on `hxxp://www[.]iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea[.]com` (TCP/80), confirming that a reachable `200 OK` response halts execution whereas `NXDOMAIN` or timeout triggers infection and SMBv1 propagation.
+3. Remediation, IoCs & Scope Limitations: actionable defenses (MS17-010 patching, disabling SMBv1 / port 445, 3-2-1 backups with offline copy, network segmentation, EDR monitoring, and allowing the kill-switch domain), defanged IoCs, and explicit notes on lab isolation and static IAT analysis planned as a next step.
 
 ### 🚨 Security Misconfiguration & SIEM Detection Gap Analysis (Wazuh, Nginx & Git) [PDF](https://github.com/alessio-lacava/alessio-lacava/blob/main/OWASP_A02_Wazuh_Lab_Report.pdf)
 
